@@ -1,0 +1,52 @@
+name: Validate Ashbourne Murder Chapter 001
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'explorer/002/**'
+      - '.github/workflows/validate-chapter-001.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ashbourne-chapter-001-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chapter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mansion-explorer-001-48235321026
+          run-id: 48235321026
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: baseline
+      - name: Validate case rules
+        run: |
+          mkdir -p dist_chapter
+          node explorer/002/case_test.cjs | tee dist_chapter/case_validation.json
+      - name: Build chapter over verified immutable mansion
+        run: |
+          echo "b42fd3e4aa3200db761a549b733fb4b2c2b5bc039fac07e38f14fde662096408  baseline/WHO_DID_IT_Explorer.html" | sha256sum -c -
+          python explorer/002/build.py baseline/WHO_DID_IT_Explorer.html dist_chapter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test runtime
+        run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Test full offline mystery chapter
+        run: python explorer/002/test_browser.py dist_chapter/WHO_DID_IT_Chapter_001.html dist_chapter/qa
+      - name: Upload chapter and evidence of validation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ashbourne-chapter-001-${{ github.run_id }}
+          path: dist_chapter/
+          if-no-files-found: warn
+          retention-days: 14
