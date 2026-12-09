@@ -1,0 +1,49 @@
+name: Build Mansion Dressing 001
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_dressing_001.py'
+      - '.github/workflows/build-dressing-001.yml'
+      - 'assets/who_did_it/**'
+permissions:
+  contents: read
+concurrency:
+  group: dressing-001-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dressing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Blender 4.5.0 LTS
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://download.blender.org/release/Blender4.5
+          archive=blender-4.5.0-linux-x64.tar.xz
+          curl --fail --location --retry 3 "$base/$archive" -o "$archive"
+          curl --fail --location --retry 3 "$base/blender-4.5.0.sha256" -o checksums.txt
+          grep -F "$archive" checksums.txt | sha256sum -c -
+          tar -xf "$archive"
+          echo "$PWD/blender-4.5.0-linux-x64" >> "$GITHUB_PATH"
+      - name: Build and validate dressing layer
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist_dressing
+          blender -b -t 4 --python-exit-code 1 -P scripts/build_dressing_001.py 2>&1 | tee dist_dressing/build.log
+          test -s dist_dressing/Victorian_Mansion_Dressed_001.blend
+          test -s dist_dressing/Mansion_Dressing_001.glb
+          test -s dist_dressing/dressing_validation.json
+          test "$(find dist_dressing -name 'Camera_*_Dressed.png' | wc -l)" -eq 2
+      - name: Upload dressing and render diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mansion-dressing-001-${{ github.run_id }}
+          path: dist_dressing/
+          if-no-files-found: warn
+          retention-days: 14
