@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WHO DID IT? | The Ashbourne Estate</title><style>:root{color-scheme:dark;--gold:#c8aa70;--ivory:#f0e5cd;--ink:#101216;--muted:#b0a99a}*{box-sizing:border-box}body{margin:0;background:#11141b;color:var(--ivory);font:14px system-ui,sans-serif;overflow:hidden}#view,.vignette{position:fixed;inset:0;width:100%;height:100%}.vignette{pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(5,6,10,.36) 100%)}.hud{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px 30px;gap:20px;background:linear-gradient(#080b11dc,transparent);pointer-events:none}.hud button{pointer-events:auto}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em}.seal{display:grid;place-items:center;border:1px solid var(--gold);height:40px;width:40px;transform:rotate(45deg);font:24px Georgia;color:var(--gold)}.brand b{font:600 19px Georgia,serif;letter-spacing:.12em}.brand small,.location small{display:block;font-size:9px;letter-spacing:.20em;color:var(--gold);margin-top:5px}.location{text-align:center;position:absolute;left:50%;transform:translateX(-50%)}.location>span,.eyebrow{color:var(--gold);font-size:10px;font-weight:600;letter-spacing:.21em}.location strong{display:block;font:28px Georgia,serif;margin-top:5px}.folio,button{font:600 11px system-ui;letter-spacing:.13em;background:#151a22eb;color:var(--ivory);border:1px solid #9f895466;cursor:pointer;padding:12px 16px}.folio span{color:var(--gold);padding-left:10px}.bottom{top:auto;bottom:0;background:linear-gradient(transparent,#080b11eb);align-items:end}.gold{font-size:10px;letter-spacing:.18em;color:var(--gold)}.bottom p{margin:5px 0 0;font:16px Georgia}.keys{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:9px;letter-spacing:.07em}kbd{font:11px system-ui;border:1px solid #d0c1a260;padding:4px 6px;margin-right:4px;color:var(--ivory)}#cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:23px;color:#eee1b8;opacity:.72;pointer-events:none;text-shadow:0 1px 5px #000}.prompt,.toast{position:fixed;left:50%;transform:translateX(-50%);background:#11151def;border:1px solid #c8aa7080;padding:14px 22px;color:var(--ivory);box-shadow:0 12px 40px #0006;text-align:center}.prompt{top:58%}.toast{bottom:17%;max-width:75vw;border-top:2px solid var(--gold)}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(110deg,#080a10e6,#0e1019ad 60%,#12131a40);z-index:4}.intro{width:min(490px,92vw);text-align:center;padding:38px 38px 30px;border:1px solid #c8aa7052;background:linear-gradient(150deg,#141922f2,#101114f5);box-shadow:0 25px 90px #0009}.ornament{color:var(--gold);margin-top:23px;font-size:11px}.intro h1{font:400 clamp(56px,8vw,94px)/.84 Georgia,serif;letter-spacing:-.04em;margin:23px 0;color:var(--ivory)}.intro h1 em{font-weight:400;color:var(--gold)}.subtitle{font:22px Georgia;letter-spacing:.035em}.desc{color:var(--muted);font-size:14px;line-height:1.7;margin:18px 0 26px}.primary{background:var(--gold);border:1px solid var(--gold);color:#10141a;width:100%;font-weight:750;padding:16px 22px;display:flex;justify-content:space-between}.primary:disabled{opacity:.45;cursor:wait}.micro{color:var(--muted);font-size:11px;line-height:1.55}.loading{color:var(--gold);font-size:12px;margin:0 0 12px}.notebook{position:fixed;right:0;top:0;bottom:0;width:min(430px,100vw);overflow:auto;padding:30px;background:#11151cef;border-left:1px solid #c8aa7080;z-index:5;box-shadow:-20px 0 70px #0009}.noteHead{display:flex;justify-content:space-between;align-items:start}.noteHead h2{font:38px Georgia;margin:10px 0}.noteHead button{font-size:24px;padding:3px 12px}.notebook>p{color:var(--muted)}.entry{border-top:1px solid #c8aa7030;padding:16px 0}.entry small{font-size:10px;color:var(--gold);letter-spacing:.13em}.entry h3{font:22px Georgia;margin:5px 0}.entry p{font-size:13px;line-height:1.5;color:var(--muted);margin:6px 0}.secondary{margin-top:16px;width:100%}[hidden]{display:none!important}@media(max-width:800px){.hud{padding:16px}.brand b{font-size:14px}.brand small,.location>span,.keys{display:none}.location strong{font-size:21px}.seal{height:26px;width:26px;font-size:17px}.folio{padding:10px}.bottom p{font-size:13px}}
+</style></head><body>
+<canvas id="view" aria-label="3D mansion view"></canvas><div class="vignette"></div>
+<header class="hud"><div class="brand"><span class="seal">W</span><div><b>WHO DID IT?</b><small>THE ASHBOURNE ESTATE</small></div></div><div class="location"><span>CASE 001 &nbsp; / &nbsp; NIGHT OF THE INCIDENT</span><strong id="room">Grand Foyer</strong><small id="floor">GROUND FLOOR</small></div><button id="notebookBtn" class="folio">CASE FILE <span id="counter">0 / 7</span></button></header>
+<div id="cross" aria-hidden="true">+</div><div id="prompt" class="prompt" hidden></div><div id="toast" class="toast" role="status" hidden></div>
+<footer class="hud bottom"><div><span class="gold">CURRENT OBJECTIVE</span><p id="objective">Explore the estate. Recover seven pieces of evidence.</p></div><div class="keys"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>E</kbd> INSPECT</span><span><kbd>Tab</kbd> CASE FILE</span><span><kbd>Esc</kbd> PAUSE</span></div></footer>
+<div id="overlay" class="overlay"><section class="intro"><span class="eyebrow">AN INTERACTIVE INVESTIGATION &nbsp; / &nbsp; EXPLORER 001</span><div class="ornament">◇ ━━━━━ ◇</div><h1>WHO<br><em>DID IT?</em></h1><p class="subtitle">The Ashbourne Estate</p><p class="desc">A house full of secrets. Seven pieces of evidence. Walk its halls, climb the imperial staircase and build your case.</p><div id="loadStatus" class="loading" role="status">Preparing the mansion…</div><button id="start" class="primary" disabled>ENTER THE ESTATE <span>→</span></button><p class="micro">Desktop keyboard &amp; mouse · Arrow keys also rotate the camera</p></section></div>
+<aside id="notebook" class="notebook" hidden><div class="noteHead"><div><span class="eyebrow">INVESTIGATION / 001</span><h2>Case file</h2></div><button id="close" aria-label="Close case file">×</button></div><p id="noteCount">0 of 7 pieces of evidence recovered.</p><div id="entries"></div><p class="micro">Evidence is recorded when inspected. This prototype does not yet include a suspect or accusation system.</p><button id="reset" class="secondary">RESTART INVESTIGATION</button></aside>
+<script id="embedded-assets" type="application/json">__EMBEDDED_ASSETS_JSON__</script>
+<script type="module">
+const embeddedAssets=JSON.parse(document.getElementById('embedded-assets').textContent);
+async function localAsset(name){const data=embeddedAssets[name];if(!data)return {ok:false,status:404};const s=atob(data),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Response(a);}
+// World convention: x east, y north, z up; all metres. This is a conservative
+// authored navigation model, not a full triangle-mesh physics engine.
+const RADIUS=.32, STEP=.195, EYE=1.66;
+const Z=4.7, MID=2.35, LAND=1.4, BAL=4.65, EPS=1e-6;
+const inRect=(x,y,r)=>x>=r[0]-EPS&&x<=r[1]+EPS&&y>=r[2]-EPS&&y<=r[3]+EPS;
+const intersects=(x,y,r,rad=RADIUS)=>Math.hypot(x-Math.max(r[0],Math.min(x,r[1])),y-Math.max(r[2],Math.min(y,r[3])))<rad-EPS;
+const footprint=(x,y,rects,r=RADIUS)=>{
+  for(let i=0;i<16;i++){let a=i*Math.PI/8;if(!rects.some(q=>inRect(x+r*Math.cos(a),y+r*Math.sin(a),q)))return false;}
+  return rects.some(q=>inRect(x,y,q));
+};
+const central=[-1.30,1.30,-3.80,0], landing=[-LAND,LAND,0,1.5], left=[-BAL,-LAND,0,1.5],right=[LAND,BAL,0,1.5], balcony=[[-6,-BAL,-5,5],[BAL,6,-5,5],[-BAL,BAL,3.5,5]];
+const steps=(distance,run)=>MID*Math.max(1,Math.min(13,Math.floor(distance/run*13+1e-7)+1))/13;
+function makeNavigation(meta){
+  const ground=Object.values(meta.rooms).filter(r=>r[4]===0).map(r=>r.slice(0,4)).concat(meta.portals.filter(p=>p[4]===0).map(p=>p.slice(0,4)));
+  const upper=[central,landing,left,right,...balcony,meta.rooms.MasterSuite.slice(0,4),...meta.portals.filter(p=>p[4]>0).map(p=>p.slice(0,4))];
+  // Extend the foot of the staircase for the radius check, not as a raised surface.
+  const elevatedFootprint=[...upper,[-1.3,1.3,-4.30,-3.8]];
+  const obstacles=meta.obstacles.map(o=>o.bounds);
+  function room(x,y,z){if(z>3.8&&x<-6.05)return 'MasterSuite';for(const [name,r] of Object.entries(meta.rooms)){if(name!=='MasterSuite'&&inRect(x,y,r))return name;}return z>3.8?'Foyer':'Passage';}
+  function furniture(x,y,z){return obstacles.some(b=>b[4]<z+1.78&&b[5]>z+.035&&intersects(x,y,b));}
+  function groundOK(x,y){
+    if(!footprint(x,y,ground)||furniture(x,y,0))return false;
+    // No ground-level walk-through of central stair treads; allow the south approach.
+    if(y>=-3.8-EPS&&intersects(x,y,central))return false;
+    if(y<-3.8&&y> -3.8-RADIUS&&Math.abs(x)>1.3-.42&&intersects(x,y,central))return false;
+    return true;
+  }
+  function elevated(x,y){
+    // Conservatively inset handrail side boundaries. Landing/branch connection is a union.
+    if(!footprint(x,y,elevatedFootprint,.39))return null;
+    if(inRect(x,y,central)&&y<0)return steps(y+3.8,3.8);
+    if(inRect(x,y,landing))return MID;
+    if(inRect(x,y,left)||inRect(x,y,right))return MID+steps(Math.abs(x)-LAND,BAL-LAND);
+    if(balcony.some(r=>inRect(x,y,r))||inRect(x,y,meta.rooms.MasterSuite)||meta.portals.some(p=>p[4]>0&&inRect(x,y,p)))return Z;
+    return null;
+  }
+  function candidates(x,y){const a=[];if(groundOK(x,y))a.push(0);let h=elevated(x,y);if(h!==null&&!furniture(x,y,h))a.push(h);return a;}
+  function resolve(x,y,z){let best=null;for(const h of candidates(x,y))if(Math.abs(h-z)<=STEP+EPS&&(best===null||Math.abs(h-z)<Math.abs(best-z)))best=h;return best;}
+  function move(p,dx,dy){
+    const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.045));let q={...p};
+    const attempt=(x,y)=>{let z=resolve(x,y,q.z);if(z===null)return false;q={x,y,z};return true;};
+    for(let i=0;i<n;i++){
+      const x=q.x+dx/n,y=q.y+dy/n;
+      if(!attempt(x,y)){attempt(x,q.y);attempt(q.x,y);}
+    }return q;
+  }
+  return {resolve,move,candidates,room,elevated,groundOK,meta};
+}
+// Deterministic grid route finder used by QA, not player autopilot. Follows the
+// same movement resolver and tests both vertical layers. No teleport edges.
+function findRoute(nav,start,goal,spacing=.15,max=180000){
+  const key=p=>`${Math.round(p.x/spacing)},${Math.round(p.y/spacing)},${Math.round(p.z*1000)}`;
+  const q=[start], parent=new Map([[key(start),null]]), poses=new Map([[key(start),start]]);let i=0;
+  while(i<q.length&&i<max){let a=q[i++],ak=key(a);if(goal(a)){let out=[];while(ak!==null){out.push(poses.get(ak));ak=parent.get(ak);}return out.reverse();}
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const x=Math.round(a.x/spacing+dx)*spacing,y=Math.round(a.y/spacing+dy)*spacing;
+      const b=nav.move(a,x-a.x,y-a.y);if(Math.hypot(b.x-x,b.y-y)>.001)continue;
+      let k=key(b);if(!parent.has(k)){parent.set(k,ak);poses.set(k,b);q.push(b);}
+    }
+  }return null;
+}
+
+// Offline WebGL2 viewer for the verified, uncompressed Rooms 002 GLB.
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),unit=a=>a.map(v=>v/Math.max(len(a),1e-9));
+const toGL=(x,y,z)=>[x,z,-y];
+const vs=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 position;layout(location=1) in vec3 normal;layout(location=2) in vec2 uv;
+uniform mat4 vp;out vec3 P,N;out vec2 T;
+void main(){P=position;N=normal;T=uv;gl_Position=vp*vec4(position,1.);}`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 P,N;in vec2 T;out vec4 color;
+uniform vec4 base;uniform vec3 emission;uniform float metal,rough,normalScale;uniform sampler2D tex,nmap;uniform bool hasTex,hasNormal;uniform vec3 eye;uniform vec4 lights[12];uniform vec3 tones[12];uniform int count;
+vec3 encode(vec3 x){return mix(x*12.92,1.055*pow(max(x,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),x));}
+void main(){vec4 c=base*(hasTex?texture(tex,T):vec4(1.));vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
+if(hasNormal){vec3 q1=dFdx(P),q2=dFdy(P);vec2 a=dFdx(T),b=dFdy(T);float det=a.x*b.y-b.x*a.y;vec3 t=q1*b.y-q2*a.y;if(abs(det)>1e-8&&length(t)>1e-7){t=normalize(t*sign(det)-n*dot(n,t*sign(det)));vec3 bit=normalize(cross(n,t))*sign(det)*(gl_FrontFacing?1.:-1.);vec3 q=texture(nmap,T).xyz*2.-1.;q.xy*=normalScale;n=normalize(t*q.x+bit*q.y+n*q.z);}}
+vec3 v=normalize(eye-P),lit=c.rgb*(.19+.07*max(n.y,0.)),F0=mix(vec3(.045),c.rgb,metal);
+for(int i=0;i<12;i++){if(i>=count)break;vec3 dv=lights[i].xyz-P;float r=length(dv);vec3 l=dv/max(r,.01);float attenuation=lights[i].w/(1.+r*r);float lam=max(dot(n,l),0.);vec3 h=normalize(v+l);vec3 sp=F0*pow(max(dot(n,h),0.),mix(90.,5.,rough))*(1.-rough*.65)*.9;lit+=tones[i]*attenuation*lam*(c.rgb*(1.-metal*.8)+sp);}
+lit+=emission;lit=lit/(lit+vec3(1.));color=vec4(encode(lit),c.a);}`;
+function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2),a=1/(near-far);return [f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*a,-1,0,0,2*far*near*a,0];}
+function view(eye,dir){const z=unit(dir.map(x=>-x)),x=unit(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
+function mul(a,b){let c=new Float32Array(16);for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)c[j*4+i]+=a[k*4+i]*b[j*4+k];return c;}
+const LIGHTS=[[0,-.85,5.95,20,[1,.66,.37]],[0,-3.1,2.9,4,[1,.76,.55]],[-11,1,3.35,9,[1,.72,.49]],[-15.4,0,1.1,2.2,[1,.55,.25]],[-7,3.02,1.75,2,[1,.72,.44]],[12.3,1.45,3.6,10,[1,.70,.43]],[12.2,9.8,3.8,9,[.52,.72,1]],[9.3,-4.5,3.3,7,[1,.79,.57]],[-12.3,1.2,7.5,9,[1,.73,.49]],[-13.8,4.8,2.5,4,[.45,.65,1]],[-5.25,2.8,6.5,3,[1,.74,.50]],[4.9,2.2,6.5,3,[1,.74,.50]]];
+function rayBox(a,d,lo,hi,max){let t0=0,t1=max;for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-8){if(a[i]<lo[i]||a[i]>hi[i])return false;continue;}let x=(lo[i]-a[i])/d[i],y=(hi[i]-a[i])/d[i];t0=Math.max(t0,Math.min(x,y));t1=Math.min(t1,Math.max(x,y));if(t0>t1)return false;}return true;}
+function rayTriangle(o,d,arr,ia,ib,ic){let a=[arr[ia],arr[ia+1],arr[ia+2]],b=[arr[ib],arr[ib+1],arr[ib+2]],c=[arr[ic],arr[ic+1],arr[ic+2]],e=sub(b,a),f=sub(c,a),h=cross(d,f),det=dot(e,h);if(Math.abs(det)<1e-8)return Infinity;let s=sub(o,a),u=dot(s,h)/det;if(u<0||u>1)return Infinity;let q=cross(s,e),v=dot(d,q)/det;if(v<0||u+v>1)return Infinity;let t=dot(f,q)/det;return t>.012?t:Infinity;}
+function readScene(raw){
+ const dv=new DataView(raw);if(dv.getUint32(0,true)!==0x46546c67||dv.getUint32(4,true)!==2||dv.getUint32(8,true)!==raw.byteLength)throw Error('Invalid GLB v2');
+ const size=dv.getUint32(12,true),doc=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,size))),bin=28+size;
+ if((doc.extensionsRequired||[]).includes('KHR_draco_mesh_compression'))throw Error('Uncompressed GLB required');
+ const bv=i=>{const b=doc.bufferViews[i];return new Uint8Array(raw,bin+(b.byteOffset||0),b.byteLength);};
+ function access(i){const a=doc.accessors[i],b=doc.bufferViews[a.bufferView],N={SCALAR:1,VEC2:2,VEC3:3}[a.type],C={5126:Float32Array,5123:Uint16Array,5125:Uint32Array}[a.componentType];if(!N||!C||b.byteStride||a.sparse)throw Error('Unsupported accessor');return new C(raw,bin+(b.byteOffset||0)+(a.byteOffset||0),a.count*N);}
+ const geometry=[];let triangles=0;
+ for(const node of doc.nodes){if(node.matrix||node.translation||node.rotation||node.scale||node.children)throw Error('Unexpected node transform');if(node.mesh===undefined)continue;for(const p of doc.meshes[node.mesh].primitives){if((p.mode??4)!==4)throw Error('Nontriangle primitive');const pos=access(p.attributes.POSITION),normal=access(p.attributes.NORMAL),uv=access(p.attributes.TEXCOORD_0),idx=access(p.indices),a=doc.accessors[p.attributes.POSITION];geometry.push({name:node.name,material:p.material,pos,normal,uv,idx,lo:a.min,hi:a.max,center:a.min.map((x,i)=>(x+a.max[i])/2),blend:doc.materials[p.material].alphaMode==='BLEND'});triangles+=idx.length/3;}}
+ const opaque=geometry.filter(p=>!p.blend);
+ function visible(eye,target,ignore){let v=sub(target,eye),distance=len(v),d=unit(v);for(const p of opaque){if(p.name===ignore||!rayBox(eye,d,p.lo,p.hi,distance-.035))continue;for(let i=0;i<p.idx.length;i+=3)if(rayTriangle(eye,d,p.pos,p.idx[i]*3,p.idx[i+1]*3,p.idx[i+2]*3)<distance-.035)return false;}return true;}
+ return {doc,geometry,triangles,bv,visible};
+}
+
+async function createRenderer(canvas,url,progress=()=>{}){
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});if(!gl)throw Error('WebGL 2 unavailable');
+ const compile=(kind,src)=>{let s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vs));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ const u=Object.fromEntries(['vp','base','emission','metal','rough','normalScale','tex','nmap','hasTex','hasNormal','eye','lights[0]','tones[0]','count'].map(x=>[x,gl.getUniformLocation(program,x)]));gl.uniform1i(u.tex,0);gl.uniform1i(u.nmap,1);
+ const response=await localAsset(url);if(!response.ok)throw Error('Mansion GLB missing: '+response.status);const raw=await response.arrayBuffer(),{doc,geometry,triangles,bv,visible}=readScene(raw);
+ const textures=new Map();async function tex(i,srgb){let k=i+':'+srgb;if(textures.has(k))return textures.get(k);let t=doc.textures[i],im=doc.images[t.source];let img=await createImageBitmap(new Blob([bv(im.bufferView)],{type:im.mimeType}),{colorSpaceConversion:'none',premultiplyAlpha:'none'});let g=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,g);gl.texImage2D(gl.TEXTURE_2D,0,srgb?gl.SRGB8_ALPHA8:gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.generateMipmap(gl.TEXTURE_2D);img.close();textures.set(k,g);return g;}
+ const white=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,white);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ const materials=[];for(let i=0;i<doc.materials.length;i++){const m=doc.materials[i],p=m.pbrMetallicRoughness||{},e=m.emissiveFactor||[0,0,0],es=m.extensions?.KHR_materials_emissive_strength?.emissiveStrength||1;materials.push({base:p.baseColorFactor||[1,1,1,1],metal:p.metallicFactor??1,rough:p.roughnessFactor??1,emission:e.map(x=>x*es),tex:p.baseColorTexture?await tex(p.baseColorTexture.index,true):null,norm:m.normalTexture?await tex(m.normalTexture.index,false):null,nscale:m.normalTexture?.scale??1,blend:m.alphaMode==='BLEND'});progress(.25+.45*(i+1)/doc.materials.length);}
+ const primitives=[];for(const g of geometry){let {pos,normal,uv,idx}=g,vao=gl.createVertexArray();gl.bindVertexArray(vao);for(const [loc,data,n] of [[0,pos,3],[1,normal,3],[2,uv,2]]){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0);}let ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);primitives.push({...g,mat:materials[g.material],vao,count:idx.length,type:idx instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT});}
+ gl.bindVertexArray(null);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.022,.027,.035,1);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ function draw(p){const m=p.mat;gl.uniform4fv(u.base,m.base);gl.uniform3fv(u.emission,m.emission);gl.uniform1f(u.metal,m.metal);gl.uniform1f(u.rough,m.rough);gl.uniform1f(u.normalScale,m.nscale);gl.uniform1i(u.hasTex,!!m.tex);gl.uniform1i(u.hasNormal,!!m.norm);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,m.tex||white);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,m.norm||white);gl.bindVertexArray(p.vao);gl.drawElements(gl.TRIANGLES,p.count,p.type,0);}
+ const opaque=primitives.filter(p=>!p.mat.blend),transparent=primitives.filter(p=>p.mat.blend);let frames=0,lastFrame="";
+ function render(eye,dir){let w=Math.max(1,Math.floor(canvas.clientWidth*Math.min(devicePixelRatio,1.25))),h=Math.max(1,Math.floor(canvas.clientHeight*Math.min(devicePixelRatio,1.25)));const signature=[w,h,...eye,...dir].map(x=>Math.round(x*10000)).join(",");if(signature===lastFrame)return;lastFrame=signature;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniformMatrix4fv(u.vp,false,mul(perspective(Math.PI*65/180,w/h,.035,85),view(eye,dir)));gl.uniform3fv(u.eye,eye);let lights=LIGHTS.map(([x,y,z,p,c])=>({pos:toGL(x,y,z),power:p,color:c})).sort((a,b)=>len(sub(a.pos,eye))-len(sub(b.pos,eye))).slice(0,8);gl.uniform1i(u.count,lights.length);gl.uniform4fv(u['lights[0]'],lights.flatMap(l=>[...l.pos,l.power]));gl.uniform3fv(u['tones[0]'],lights.flatMap(l=>l.color));gl.disable(gl.BLEND);gl.depthMask(true);opaque.forEach(draw);gl.enable(gl.BLEND);gl.depthMask(false);transparent.sort((a,b)=>len(sub(b.center,eye))-len(sub(a.center,eye))).forEach(draw);gl.depthMask(true);gl.disable(gl.BLEND);frames++;}
+ progress(1);return {render,visible,triangles,drawCalls:primitives.length,get frames(){return frames;},gl};
+}
+
+
+
+const $=id=>document.getElementById(id),canvas=$('view'),keys=new Set();
+const titles={Foyer:'Grand Foyer',LivingRoom:'Crime Scene',DiningHall:'Dining Hall',Conservatory:'Conservatory',Pantry:'Butler’s Pantry',MasterSuite:'Master Suite',Passage:'Passage'};
+let meta,nav,renderer,p,yaw=0,pitch=.11,eyeZ=EYE,started=false,paused=true,notes=false,selected=null,found=new Set(),last=0,toastUntil=0,inspectAt=0,qa=new URLSearchParams(location.search).has('qa');
+const direction=()=>[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];const eye=()=>toGL(p.x,p.y,eyeZ);
+function reset(){p={x:meta.spawn[0],y:meta.spawn[1],z:meta.spawn[2]};yaw=0;pitch=.11;eyeZ=p.z+EYE;found.clear();selected=null;toastUntil=0;$('toast').hidden=true;$('prompt').hidden=true;updateNotebook();}
+function updateNotebook(){ $('counter').textContent=found.size+' / '+meta.clues.length;$('noteCount').textContent=found.size+' of '+meta.clues.length+' pieces of evidence recovered.';$('entries').replaceChildren();for(const c of meta.clues){const item=document.createElement('div');item.className='entry';let label=document.createElement('small'),h=document.createElement('h3'),desc=document.createElement('p');label.textContent=found.has(c.id)?c.room.toUpperCase():'EVIDENCE '+c.id+' / UNDISCOVERED';h.textContent=found.has(c.id)?c.title:'Unknown evidence';desc.textContent=found.has(c.id)?c.description:'Search the estate.';item.append(label,h,desc);$('entries').append(item);} $('objective').textContent=found.size===meta.clues.length?'All evidence recovered. Review your case file.':'Explore the estate. Recover seven pieces of evidence.';}
+function findClue(){const e=eye(),d=direction();let eligible=[];for(const c of meta.clues){const target=toGL(...c.position),v=sub(target,e),distance=len(v),alignment=dot(unit(v),d);if(distance<=2.6&&alignment>.88)eligible.push({c,target,score:alignment-.02*distance});}eligible.sort((a,b)=>b.score-a.score);return eligible.find(a=>renderer.visible(e,a.target,a.c.name))?.c||null;}
+function inspect(){if(!started||notes||paused)return false;selected=findClue();if(!selected)return false;const c=selected;if(!found.has(c.id)){found.add(c.id);updateNotebook();}$('toast').textContent='EVIDENCE RECORDED · '+c.title+' — '+c.description;$('toast').hidden=false;toastUntil=performance.now()+4800;return true;}
+function note(open){if(!started)return;notes=open;keys.clear();$('notebook').hidden=!open;if(open){if(document.pointerLockElement===canvas)document.exitPointerLock();paused=true;$('overlay').hidden=true;updateNotebook();}else{paused=true;$('overlay').hidden=false;$('start').firstChild.textContent='RESUME INVESTIGATION ';}}
+function enter(){started=true;paused=false;notes=false;keys.clear();$('notebook').hidden=true;$('overlay').hidden=true;try{let r=canvas.requestPointerLock?.();r?.catch?.(()=>{});}catch{}}
+$('start').onclick=enter;$('notebookBtn').onclick=()=>note(!notes);$('close').onclick=()=>note(false);$('reset').onclick=()=>{reset();note(false);};
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas){paused=false;$('overlay').hidden=true;}else if(started&&!notes&&!qa){paused=true;keys.clear();$('overlay').hidden=false;$('start').firstChild.textContent='RESUME INVESTIGATION ';}});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!paused&&!notes){yaw+=e.movementX*.0023;pitch=Math.max(-1.35,Math.min(1.35,pitch-e.movementY*.0023));}});
+window.addEventListener('keydown',e=>{if(!started)return;if(['Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Tab'&&!e.repeat){note(!notes);return;}if(e.code==='Escape'&&!e.repeat&&document.pointerLockElement!==canvas){if(notes)note(false);else{paused=!paused;$('overlay').hidden=!paused;keys.clear();}}if(e.code==='KeyE'&&!e.repeat)inspect();keys.add(e.code);});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear();});
+function tick(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000||0));last=now;if(started&&!paused&&!notes){const turn=1.6*dt;if(keys.has('ArrowLeft'))yaw-=turn;if(keys.has('ArrowRight'))yaw+=turn;if(keys.has('ArrowUp'))pitch=Math.min(1.35,pitch+turn);if(keys.has('ArrowDown'))pitch=Math.max(-1.35,pitch-turn);let f=+keys.has('KeyW')-keys.has('KeyS'),s=+keys.has('KeyD')-keys.has('KeyA'),n=Math.hypot(f,s)||1,sp=(keys.has('ShiftLeft')?3.3:2.2)*dt/n;p=nav.move(p,(Math.sin(yaw)*f+Math.cos(yaw)*s)*sp,(Math.cos(yaw)*f-Math.sin(yaw)*s)*sp);eyeZ+=(p.z+EYE-eyeZ)*(1-Math.exp(-dt*18));if(Math.abs(p.z+EYE-eyeZ)<.0001)eyeZ=p.z+EYE;if(now-inspectAt>130){selected=findClue();inspectAt=now;$('prompt').hidden=!selected;$('prompt').textContent=selected?'[ E ] Inspect '+selected.title:'';}}$('room').textContent=titles[nav.room(p.x,p.y,p.z)]||'Mansion';$('floor').textContent=p.z>3.8?'UPPER FLOOR':p.z>.1?'IMPERIAL STAIRCASE':'GROUND FLOOR';if(now>toastUntil)$('toast').hidden=true;renderer.render(eye(),direction());requestAnimationFrame(tick);}
+try{const res=await localAsset('assets/navigation.json');if(!res.ok)throw Error('Navigation metadata unavailable');meta=await res.json();nav=makeNavigation(meta);renderer=await createRenderer(canvas,'assets/mansion.glb',v=>$('loadStatus').textContent='Preparing mansion · '+Math.round(v*100)+'%');if(renderer.triangles!==meta.triangles)throw Error('Asset and navigation revisions differ');reset();$('loadStatus').textContent='Estate ready · '+renderer.triangles.toLocaleString()+' triangles';$('start').disabled=false;requestAnimationFrame(tick);
+if(qa)window.__qa={nav,meta,stats:()=>({triangles:renderer.triangles,drawCalls:renderer.drawCalls,frames:renderer.frames,position:{...p},found:found.size,glError:renderer.gl.getError()}),routeTo:(x,y,z)=>{const path=findRoute(nav,p,a=>Math.hypot(a.x-x,a.y-y)<.18&&Math.abs(a.z-z)<.02);if(!path)return false;for(let i=1;i<path.length;i++){let a=path[i];p=nav.move(p,a.x-p.x,a.y-p.y);}eyeZ=p.z+EYE;return true;},aimAt:c=>{let target=toGL(...c),v=sub(target,eye());yaw=Math.atan2(v[0],-v[2]);pitch=Math.asin(v[1]/len(v));},look:(a,b)=>{yaw=a;pitch=b;},seekClue:i=>{let c=meta.clues[i],target=toGL(...c.position);let path=findRoute(nav,p,a=>{let e=toGL(a.x,a.y,a.z+EYE);return len(sub(target,e))<2.5&&renderer.visible(e,target,c.name);});if(!path)return false;for(let i=1;i<path.length;i++){let a=path[i];p=nav.move(p,a.x-p.x,a.y-p.y);}eyeZ=p.z+EYE;window.__qa.aimAt(c.position);return true;},inspect,enter:()=>{started=true;paused=false;$('overlay').hidden=true;},reset};
+}catch(e){console.error(e);$('loadStatus').textContent='Unable to load: '+e.message;}
+
+</script></body></html>
