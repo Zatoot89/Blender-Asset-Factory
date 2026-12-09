@@ -1,0 +1,78 @@
+name: Build Mansion Rooms 002
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_rooms_002.py'
+      - '.github/workflows/build-rooms-002.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rooms-002-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rooms:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Blender 4.5.0 LTS
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=blender-4.5.0-linux-x64.tar.xz
+          verified=0
+          for base in https://download.blender.org/release/Blender4.5 https://mirror.blender.org/release/Blender4.5; do
+            if curl --fail --location --retry 2 --retry-all-errors --connect-timeout 15 "$base/blender-4.5.0.sha256" -o checksums.txt &&
+               curl --fail --location --retry 2 --retry-all-errors --connect-timeout 15 "$base/$archive" -o "$archive" &&
+               grep -F "$archive" checksums.txt | sha256sum -c -; then
+              verified=1
+              break
+            fi
+            rm -f "$archive" checksums.txt
+          done
+          test "$verified" = 1
+          tar -xf "$archive"
+          echo "$PWD/blender-4.5.0-linux-x64" >> "$GITHUB_PATH"
+      - name: Download validated material baseline
+        id: baseline
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: mansion-materials-001-48218607956
+          run-id: 48218607956
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: dist_materials
+      - name: Verify pinned baseline
+        if: steps.baseline.outcome == 'success'
+        run: |
+          echo "c51c652686b9c6672c0487473d7e9b4cac27337f3283d04c9411ee611f607595  dist_materials/Victorian_Mansion_Textured_001.blend" | sha256sum -c -
+      - name: Rebuild baseline when prior artifact has expired
+        if: steps.baseline.outcome != 'success'
+        run: |
+          blender -b -t 4 --python-exit-code 1 -P scripts/build_dressing_001.py
+          blender -b dist_dressing/Victorian_Mansion_Dressed_001.blend -t 4 --python-exit-code 1 -P scripts/build_materials_001.py
+      - name: Furnish all remaining rooms
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist_rooms
+          blender -b dist_materials/Victorian_Mansion_Textured_001.blend -t 4 --python-exit-code 1 -P scripts/build_rooms_002.py 2>&1 | tee dist_rooms/build.log
+          test -s dist_rooms/Victorian_Mansion_Furnished_002.blend
+          test -s dist_rooms/Victorian_Mansion_Furnished_002.glb
+          test -s dist_rooms/Victorian_Mansion_Furnished_002_Draco.glb
+          test -s dist_rooms/Mansion_RoomDressing_002.glb
+          test -s dist_rooms/room_validation.json
+          test -s dist_rooms/room_manifest.json
+          test "$(find dist_rooms -name 'Camera_*_Furnished.png' | wc -l)" -eq 4
+      - name: Upload complete room build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mansion-rooms-002-${{ github.run_id }}
+          path: dist_rooms/
+          if-no-files-found: warn
+          retention-days: 14
