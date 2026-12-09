@@ -84,7 +84,9 @@ def bevel(m,p,d,mat,c=.045,yaw=0):
     # Three planar ring bands, chamfered vertical corners and inset caps.
     w,l,h=d;c=min(c,w*.18,l*.18,h*.24)
     rings=[]
-    for z,inset in [(-h/2,c),(-h/2+c,0),(h/2-c,0),(h/2,c)]:
+    # Small trim uses only vertical corner chamfers; reserve three bevel bands for large volumes.
+    profiles=[(-h/2,0),(h/2,0)] if min(d)<.16 else [(-h/2,c),(-h/2+c,0),(h/2-c,0),(h/2,c)]
+    for z,inset in profiles:
         a=w/2-inset;b=l/2-inset;k=min(c,a*.35,b*.35)
         pts=[(-a+k,-b),(a-k,-b),(a,-b+k),(a,b-k),(a-k,b),(-a+k,b),(-a,b-k),(-a,-b+k)]
         rings.append([trans((x,y,z),p,yaw) for x,y in pts])
@@ -124,10 +126,10 @@ def candle(m,x,y,z,scale=1):
     L([(.338,.034),(.53,.032)],WAX)
     L([(.533,.016),(.57,.026),(.61,.006)],FLAME,6)
 def plate(m,x,y,z,r=.13):
-    lathe(m,x,y,[(z+.004,r*.58),(z+.018,r*.93),(z+.033,r),(z+.043,r*.94),(z+.025,r*.66)],CHINA,12)
+    lathe(m,x,y,[(z+.004,r*.58),(z+.018,r*.93),(z+.033,r),(z+.043,r*.94),(z+.025,r*.66)],CHINA,8)
 def jar(m,x,y,z,r=.08,h=.24,mat=CHINA):
-    lathe(m,x,y,[(z+.006,r*.78),(z+.035,r),(z+h*.73,r),(z+h*.84,r*.73),(z+h,r*.72)],mat,8)
-    lathe(m,x,y,[(z+h+.002,r*.75),(z+h+.028,r*.68)],DARK,8)
+    lathe(m,x,y,[(z+.006,r*.78),(z+.035,r),(z+h*.73,r),(z+h*.84,r*.73),(z+h,r*.72)],mat,6)
+    lathe(m,x,y,[(z+h+.002,r*.75),(z+h+.028,r*.68)],DARK,6)
 def rug(room,name,x,y,z,w,d):
     m=mesh(room,name,"walkable_decor",False)
     a,b=x-w/2,x+w/2;c,e=y-d/2,y+d/2;t=.095
