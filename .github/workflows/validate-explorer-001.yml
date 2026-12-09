@@ -1,0 +1,46 @@
+name: Validate Mansion Explorer 001
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'explorer/001/**'
+      - '.github/workflows/validate-explorer-001.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: explorer-001-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mansion-rooms-002-48224105517
+          run-id: 48224105517
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: baseline
+      - name: Build offline HTML from verified mansion
+        run: python explorer/001/build.py baseline dist_explorer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test runtime
+        run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Test real offline WebGL gameplay
+        run: python explorer/001/browser_test.py dist_explorer
+      - name: Upload explorer and QA outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mansion-explorer-001-${{ github.run_id }}
+          path: dist_explorer/
+          if-no-files-found: warn
+          retention-days: 14
